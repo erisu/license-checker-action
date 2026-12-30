@@ -22,7 +22,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
-import { runLicenseCheck } from 'license-checker-rseidelsohn';
+import { runLicenseCheck } from '@lizenz/checker';
 import { parse } from 'yaml';
 
 const cmdArgs = process.argv.slice(2);
