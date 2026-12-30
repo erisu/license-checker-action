@@ -22,7 +22,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
-import { init } from 'license-checker-rseidelsohn';
+import { runLicenseCheck } from 'license-checker-rseidelsohn';
 import { parse } from 'yaml';
 
 const cmdArgs = process.argv.slice(2);
@@ -115,7 +115,7 @@ if (includeASFCategoryA) {
   options.excludeLicenses = [...new Set(mergedAllowedLicenses)].toString();
 }
 
-function resultParser (_, packages) {
+function resultParser (packages) {
   const formatted = {};
   // Sort the packages by grouping by licenses
   Object.keys(packages).forEach(pkg => {
@@ -134,4 +134,9 @@ function resultParser (_, packages) {
   }
 }
 
-init(options, resultParser);
+try {
+  const packages = await runLicenseCheck(options);
+  resultParser(packages);
+} catch (err) {
+  // handle error
+}
